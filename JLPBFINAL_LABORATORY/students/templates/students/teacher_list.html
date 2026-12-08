@@ -1,0 +1,118 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+<div class="jlpb-page-enter">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+        <div>
+            <div class="d-flex align-items-center gap-2">
+                <h1 class="h4 fw-bold mb-0">Teachers</h1>
+                <span id="jlpbRecordCount" class="jlpb-count-pill">
+                    {{ jlpb_teachers|length }}
+                </span>
+            </div>
+            <p class="text-muted small mb-0 mt-1">Manage faculty records, departments, and specializations.</p>
+        </div>
+
+        <a href="{% url 'jlpb_teacher_create' %}" class="btn jlpb-btn-primary jlpb-btn">
+            <i class="bi bi-plus-lg"></i>
+            <span>Add Teacher</span>
+        </a>
+    </div>
+
+    <div class="jlpb-card">
+        <div class="p-3 border-bottom bg-white">
+            <div class="row align-items-center">
+                <div class="col-sm-7 col-md-5 col-lg-4">
+                    <div class="jlpb-search-wrapper">
+                        <i class="bi bi-search jlpb-search-icon"></i>
+                        <input type="text" id="jlpbTableSearch" class="form-control jlpb-search-input" placeholder="Search teachers...">
+                        <button type="button" id="jlpbClearSearch" class="jlpb-search-clear" title="Clear search">
+                            <i class="bi bi-x-circle-fill"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table id="jlpbRecordsTable" class="table jlpb-table">
+                <thead>
+                    <tr>
+                        <th>Teacher ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Specialization</th>
+                        <th class="text-end" style="width: 110px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for jlpb_teacher in jlpb_teachers %}
+                    <tr class="jlpb-data-row jlpb-stagger-row">
+                        <td><span class="jlpb-id-chip">{{ jlpb_teacher.jlpb_teacher_id }}</span></td>
+                        <td class="fw-semibold text-dark">{{ jlpb_teacher.jlpb_first_name }} {{ jlpb_teacher.jlpb_last_name }}</td>
+                        <td class="text-muted">{{ jlpb_teacher.jlpb_email }}</td>
+                        <td><span class="jlpb-tag-pill">{{ jlpb_teacher.jlpb_department }}</span></td>
+                        <td class="text-muted fw-medium">{{ jlpb_teacher.jlpb_specialization }}</td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                                <a class="jlpb-icon-btn"
+                                   href="{% url 'jlpb_teacher_update' jlpb_teacher.pk %}"
+                                   title="Edit teacher">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <button type="button"
+                                        class="jlpb-icon-btn jlpb-icon-btn-danger"
+                                        title="Delete teacher"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#jlpbDeleteModal"
+                                        data-jlpb-delete-url="{% url 'jlpb_teacher_delete' jlpb_teacher.pk %}"
+                                        data-jlpb-record-name="{{ jlpb_teacher.jlpb_first_name }} {{ jlpb_teacher.jlpb_last_name }}"
+                                        data-jlpb-record-id="{{ jlpb_teacher.jlpb_teacher_id }}">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-5">
+                            <i class="bi bi-inbox fs-3 d-block mb-2 opacity-50"></i>
+                            No teacher records found yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    <tr id="jlpbNoSearchResults" style="display: none;">
+                        <td colspan="6" class="text-center text-muted py-4">
+                            No matching teacher records found.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="jlpbDeleteModal" tabindex="-1" aria-labelledby="jlpbDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
+        <div class="modal-content jlpb-modal-content p-4">
+            <div class="d-flex align-items-center gap-2 text-danger mb-3">
+                <i class="bi bi-exclamation-circle-fill fs-4"></i>
+                <h2 class="h5 fw-bold mb-0 text-dark" id="jlpbDeleteModalLabel">Delete Teacher</h2>
+            </div>
+
+            <p class="text-muted mb-4" style="font-size: 0.92rem; line-height: 1.5;">
+                Are you sure you want to remove <strong id="jlpbDeleteRecordName" class="text-dark"></strong>
+                (<span id="jlpbDeleteRecordId" class="jlpb-mono"></span>)? This action cannot be undone.
+            </p>
+
+            <form id="jlpbDeleteForm" method="POST" class="d-flex justify-content-end gap-2">
+                {% csrf_token %}
+                <button type="button" class="btn btn-light border jlpb-btn" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-danger jlpb-btn" data-jlpb-loading-text="Deleting...">Delete</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

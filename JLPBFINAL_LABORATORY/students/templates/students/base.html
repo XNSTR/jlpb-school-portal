@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLPB School Portal</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3.8 CSS & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --jlpb-bg-page: #f3f6f8;
+            --jlpb-bg-surface: #ffffff;
+            --jlpb-bg-sidebar: #ffffff;
+            --jlpb-text-main: #0f172a;
+            --jlpb-text-muted: #64748b;
+            --jlpb-border-subtle: #e2e8f0;
+            --jlpb-accent: #0f766e;
+            --jlpb-accent-hover: #0d5e58;
+            --jlpb-accent-soft: #f0fdfa;
+            --jlpb-accent-soft-border: #ccfbf1;
+            --jlpb-sidebar-width: 256px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--jlpb-bg-page);
+            color: var(--jlpb-text-main);
+            min-height: 100vh;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .jlpb-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ==================== JLPB APP SHELL ==================== */
+        .jlpb-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar (Desktop) */
+        .jlpb-sidebar {
+            width: var(--jlpb-sidebar-width);
+            background-color: var(--jlpb-bg-sidebar);
+            border-right: 1px solid var(--jlpb-border-subtle);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1030;
+        }
+
+        .jlpb-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.25rem 0.5rem 1.5rem;
+            text-decoration: none;
+            color: var(--jlpb-text-main);
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 1.25rem;
+        }
+
+        .jlpb-brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+            flex-shrink: 0;
+        }
+
+        .jlpb-brand-name {
+            font-weight: 700;
+            font-size: 0.98rem;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            display: block;
+        }
+
+        .jlpb-brand-sub {
+            font-size: 0.72rem;
+            color: var(--jlpb-text-muted);
+            font-weight: 500;
+            display: block;
+        }
+
+        .jlpb-nav-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #94a3b8;
+            padding: 0 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .jlpb-sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .jlpb-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.6rem 0.85rem;
+            border-radius: 10px;
+            color: var(--jlpb-text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.16s ease;
+        }
+
+        .jlpb-nav-link i {
+            font-size: 1.05rem;
+        }
+
+        .jlpb-nav-link:hover {
+            background-color: #f8fafc;
+            color: var(--jlpb-text-main);
+        }
+
+        .jlpb-nav-link.active {
+            background-color: var(--jlpb-accent-soft);
+            color: var(--jlpb-accent);
+            font-weight: 600;
+        }
+
+        .jlpb-sidebar-footer {
+            margin-top: auto;
+            padding: 0.9rem 0.75rem 0;
+            border-top: 1px solid #f1f5f9;
+            font-size: 0.76rem;
+            color: var(--jlpb-text-muted);
+            line-height: 1.4;
+        }
+
+        /* Mobile Topbar */
+        .jlpb-mobile-bar {
+            display: none;
+            background-color: var(--jlpb-bg-surface);
+            border-bottom: 1px solid var(--jlpb-border-subtle);
+            padding: 0.75rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+
+        /* Main Area */
+        .jlpb-main-wrapper {
+            flex: 1;
+            margin-left: var(--jlpb-sidebar-width);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .jlpb-main-content {
+            flex: 1;
+            padding: 2rem 2.25rem 3rem;
+            max-width: 1180px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 991.98px) {
+            .jlpb-sidebar {
+                display: none;
+            }
+            .jlpb-mobile-bar {
+                display: block;
+            }
+            .jlpb-main-wrapper {
+                margin-left: 0;
+            }
+            .jlpb-main-content {
+                padding: 1.25rem 1rem 2.5rem;
+            }
+        }
+
+        /* ==================== JLPB SURFACES & ANIMATIONS ==================== */
+        @keyframes jlpbFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .jlpb-page-enter {
+            animation: jlpbFadeSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .jlpb-stagger-row {
+            opacity: 0;
+            animation: jlpbFadeSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .jlpb-card {
+            background: var(--jlpb-bg-surface);
+            border: 1px solid var(--jlpb-border-subtle);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
+            overflow: hidden;
+        }
+
+        /* ==================== JLPB BUTTONS & BADGES ==================== */
+        .jlpb-btn {
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            padding: 0.54rem 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: all 0.16s ease;
+        }
+
+        .jlpb-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .jlpb-btn:active {
+            transform: scale(0.98);
+        }
+
+        .jlpb-btn-primary {
+            background-color: var(--jlpb-accent);
+            border-color: var(--jlpb-accent);
+            color: #ffffff;
+        }
+
+        .jlpb-btn-primary:hover,
+        .jlpb-btn-primary:focus {
+            background-color: var(--jlpb-accent-hover);
+            border-color: var(--jlpb-accent-hover);
+            color: #ffffff;
+            box-shadow: 0 6px 16px -4px rgba(15, 118, 110, 0.35);
+        }
+
+        .jlpb-count-pill {
+            background-color: var(--jlpb-accent-soft);
+            color: var(--jlpb-accent);
+            border: 1px solid var(--jlpb-accent-soft-border);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .jlpb-tag-pill {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .jlpb-id-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #475569;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* ==================== JLPB TABLE ==================== */
+        .jlpb-table {
+            margin-bottom: 0;
+        }
+
+        .jlpb-table thead th {
+            background-color: #f8fafc;
+            color: var(--jlpb-text-muted);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-bottom: 1px solid var(--jlpb-border-subtle);
+            padding: 0.85rem 1.25rem;
+        }
+
+        .jlpb-table tbody tr {
+            border-bottom: 1px solid #f1f5f9;
+            transition: background-color 0.15s ease;
+        }
+
+        .jlpb-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .jlpb-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .jlpb-table tbody td {
+            padding: 0.95rem 1.25rem;
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
+
+        /* Row Action Icon Buttons */
+        .jlpb-icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--jlpb-border-subtle);
+            background-color: #ffffff;
+            color: var(--jlpb-text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+
+        .jlpb-icon-btn:hover {
+            background-color: var(--jlpb-accent-soft);
+            border-color: var(--jlpb-accent-soft-border);
+            color: var(--jlpb-accent);
+        }
+
+        .jlpb-icon-btn.jlpb-icon-btn-danger:hover {
+            background-color: #fef2f2;
+            border-color: #fecaca;
+            color: #dc2626;
+        }
+
+        /* ==================== JLPB SEARCH INPUT ==================== */
+        .jlpb-search-wrapper {
+            position: relative;
+        }
+
+        .jlpb-search-icon {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .jlpb-search-input {
+            border-radius: 10px;
+            border: 1px solid var(--jlpb-border-subtle);
+            background-color: #f8fafc;
+            padding: 0.52rem 2.2rem 0.52rem 2.35rem;
+            font-size: 0.88rem;
+            transition: all 0.18s ease;
+        }
+
+        .jlpb-search-input:focus {
+            background-color: #ffffff;
+            border-color: var(--jlpb-accent);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+
+        .jlpb-search-clear {
+            position: absolute;
+            right: 0.7rem;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--jlpb-text-muted);
+            padding: 0;
+            display: none;
+            cursor: pointer;
+        }
+
+        .jlpb-search-clear:hover {
+            color: var(--jlpb-text-main);
+        }
+
+        /* ==================== JLPB FORMS & MODAL ==================== */
+        .form-control, .form-select {
+            border-radius: 10px;
+            border-color: var(--jlpb-border-subtle);
+            padding: 0.58rem 0.88rem;
+            font-size: 0.9rem;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--jlpb-accent);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.84rem;
+            color: #334155;
+            margin-bottom: 0.35rem;
+        }
+
+        .modal-backdrop.show {
+            backdrop-filter: blur(4px);
+            background-color: rgba(15, 23, 42, 0.38);
+        }
+
+        .jlpb-modal-content {
+            background: var(--jlpb-bg-surface);
+            border: 1px solid var(--jlpb-border-subtle);
+            border-radius: 16px;
+            box-shadow: 0 24px 40px -12px rgba(15, 23, 42, 0.18);
+        }
+    </style>
+</head>
+<body>
+    <div class="jlpb-shell">
+        <!-- ==================== JLPB DESKTOP SIDEBAR ==================== -->
+        <aside class="jlpb-sidebar">
+            <a class="jlpb-brand" href="{% url 'jlpb_student_list' %}">
+                <span class="jlpb-brand-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </span>
+                <span>
+                    <span class="jlpb-brand-name">JLPB Portal</span>
+                    <span class="jlpb-brand-sub">Academic Records</span>
+                </span>
+            </a>
+
+            <div class="jlpb-nav-label">Directory</div>
+            <nav class="jlpb-sidebar-nav">
+                <a class="jlpb-nav-link {% if 'student' in request.resolver_match.url_name %}active{% endif %}"
+                   href="{% url 'jlpb_student_list' %}">
+                    <i class="bi bi-people"></i>
+                    <span>Students</span>
+                </a>
+                <a class="jlpb-nav-link {% if 'teacher' in request.resolver_match.url_name %}active{% endif %}"
+                   href="{% url 'jlpb_teacher_list' %}">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Teachers</span>
+                </a>
+            </nav>
+
+            <div class="jlpb-nav-label">Quick Actions</div>
+            <nav class="jlpb-sidebar-nav">
+                <a class="jlpb-nav-link" href="{% url 'jlpb_student_create' %}">
+                    <i class="bi bi-person-plus"></i>
+                    <span>Add Student</span>
+                </a>
+                <a class="jlpb-nav-link" href="{% url 'jlpb_teacher_create' %}">
+                    <i class="bi bi-person-workspace"></i>
+                    <span>Add Teacher</span>
+                </a>
+            </nav>
+
+            <div class="jlpb-sidebar-footer">
+                <div class="fw-semibold text-dark">JLPB Information System</div>
+                <div>Final Lab CRUD • ELEC4</div>
+            </div>
+        </aside>
+
+        <!-- ==================== JLPB MAIN WRAPPER ==================== -->
+        <div class="jlpb-main-wrapper">
+            <!-- Mobile Header -->
+            <header class="jlpb-mobile-bar">
+                <div class="d-flex align-items-center justify-content-between">
+                    <a class="d-flex align-items-center gap-2 text-decoration-none text-dark fw-bold" href="{% url 'jlpb_student_list' %}">
+                        <span class="jlpb-brand-icon" style="width: 32px; height: 32px; font-size: 0.95rem;">
+                            <i class="bi bi-mortarboard-fill"></i>
+                        </span>
+                        <span>JLPB Portal</span>
+                    </a>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'jlpb_student_list' %}" class="btn btn-sm {% if 'student' in request.resolver_match.url_name %}jlpb-btn-primary{% else %}btn-light border{% endif %} rounded-3">Students</a>
+                        <a href="{% url 'jlpb_teacher_list' %}" class="btn btn-sm {% if 'teacher' in request.resolver_match.url_name %}jlpb-btn-primary{% else %}btn-light border{% endif %} rounded-3">Teachers</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="jlpb-main-content">
+                {% block content %}
+                {% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Staggered entrance delay for table rows
+            const jlpbRows = document.querySelectorAll('#jlpbRecordsTable tbody tr.jlpb-data-row');
+            jlpbRows.forEach(function (jlpbRow, jlpbIndex) {
+                jlpbRow.style.animationDelay = `${Math.min(jlpbIndex * 40, 400)}ms`;
+            });
+
+            // 2. Live search with clear button & dynamic count
+            const jlpbSearchInput = document.getElementById('jlpbTableSearch');
+            const jlpbClearBtn = document.getElementById('jlpbClearSearch');
+            const jlpbCountBadge = document.getElementById('jlpbRecordCount');
+            const jlpbNoResultsRow = document.getElementById('jlpbNoSearchResults');
+
+            function jlpbFilterTable() {
+                if (!jlpbSearchInput) return;
+                const jlpbQuery = jlpbSearchInput.value.trim().toLowerCase();
+                let jlpbVisibleCount = 0;
+
+                if (jlpbClearBtn) {
+                    jlpbClearBtn.style.display = jlpbQuery.length > 0 ? 'block' : 'none';
+                }
+
+                jlpbRows.forEach(function (jlpbRow) {
+                    const jlpbIsMatch = jlpbRow.textContent.toLowerCase().includes(jlpbQuery);
+                    jlpbRow.style.display = jlpbIsMatch ? '' : 'none';
+                    if (jlpbIsMatch) jlpbVisibleCount++;
+                });
+
+                if (jlpbCountBadge) {
+                    jlpbCountBadge.textContent = jlpbVisibleCount;
+                }
+
+                if (jlpbNoResultsRow && jlpbRows.length > 0) {
+                    jlpbNoResultsRow.style.display = jlpbVisibleCount === 0 ? '' : 'none';
+                }
+            }
+
+            if (jlpbSearchInput) {
+                jlpbSearchInput.addEventListener('input', jlpbFilterTable);
+            }
+
+            if (jlpbClearBtn) {
+                jlpbClearBtn.addEventListener('click', function () {
+                    jlpbSearchInput.value = '';
+                    jlpbFilterTable();
+                    jlpbSearchInput.focus();
+                });
+            }
+
+            // 3. Populate Delete Confirmation Modal dynamically
+            const jlpbDeleteModal = document.getElementById('jlpbDeleteModal');
+            if (jlpbDeleteModal) {
+                jlpbDeleteModal.addEventListener('show.bs.modal', function (jlpbEvent) {
+                    const jlpbTriggerBtn = jlpbEvent.relatedTarget;
+                    const jlpbDeleteUrl = jlpbTriggerBtn.getAttribute('data-jlpb-delete-url');
+                    const jlpbRecordName = jlpbTriggerBtn.getAttribute('data-jlpb-record-name');
+                    const jlpbRecordId = jlpbTriggerBtn.getAttribute('data-jlpb-record-id');
+
+                    jlpbDeleteModal.querySelector('#jlpbDeleteForm').setAttribute('action', jlpbDeleteUrl);
+                    jlpbDeleteModal.querySelector('#jlpbDeleteRecordName').textContent = jlpbRecordName;
+                    jlpbDeleteModal.querySelector('#jlpbDeleteRecordId').textContent = jlpbRecordId;
+                });
+            }
+
+            // 4. Submit button loading state
+            document.querySelectorAll('form').forEach(function (jlpbForm) {
+                jlpbForm.addEventListener('submit', function () {
+                    const jlpbSubmitBtn = this.querySelector('button[type="submit"]');
+                    if (jlpbSubmitBtn) {
+                        const jlpbLoadingText = jlpbSubmitBtn.getAttribute('data-jlpb-loading-text') || 'Saving...';
+                        jlpbSubmitBtn.disabled = true;
+                        jlpbSubmitBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> ${jlpbLoadingText}`;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

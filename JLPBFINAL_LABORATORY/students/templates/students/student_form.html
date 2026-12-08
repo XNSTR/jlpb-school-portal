@@ -1,0 +1,60 @@
+{% extends 'students/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="jlpb-page-enter">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+            <div class="mb-3">
+                <a href="{% url 'jlpb_student_list' %}" class="text-decoration-none text-muted small d-inline-flex align-items-center gap-1 fw-medium">
+                    <i class="bi bi-arrow-left"></i> Back to Students
+                </a>
+            </div>
+
+            <div class="jlpb-card p-4 p-md-5">
+                <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+                    <div class="jlpb-brand-icon" style="width: 42px; height: 42px;">
+                        <i class="bi bi-person-vcard"></i>
+                    </div>
+                    <div>
+                        <h1 class="h5 fw-bold mb-0">{{ jlpb_title }}</h1>
+                        <p class="text-muted small mb-0">Fill in the student information below.</p>
+                    </div>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            {{ jlpb_form.jlpb_student_id|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ jlpb_form.jlpb_email|as_crispy_field }}
+                        </div>
+
+                        <div class="col-md-6">
+                            {{ jlpb_form.jlpb_first_name|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ jlpb_form.jlpb_last_name|as_crispy_field }}
+                        </div>
+
+                        <div class="col-md-6">
+                            {{ jlpb_form.jlpb_course|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ jlpb_form.jlpb_year_level|as_crispy_field }}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="{% url 'jlpb_student_list' %}" class="btn btn-light border jlpb-btn">Cancel</a>
+                        <button type="submit" class="btn jlpb-btn-primary jlpb-btn">Save Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

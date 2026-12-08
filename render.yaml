@@ -1,0 +1,23 @@
+databases:
+  - name: jlpb-db
+    databaseName: jlpb_school_db
+    user: jlpb_user
+    plan: free
+
+services:
+  - type: web
+    name: jlpb-school-portal
+    runtime: python
+    plan: free
+    rootDir: JLPBFINAL_LABORATORY
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn school_management.wsgi:application"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: jlpb-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 4
