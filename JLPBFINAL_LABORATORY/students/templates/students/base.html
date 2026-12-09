@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JLPB School Portal</title>
+    <title>JLPB School Portal informations</title>
 
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Bootstrap 5.3.8 CSS & Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -193,12 +196,15 @@
             .jlpb-sidebar {
                 display: none;
             }
+
             .jlpb-mobile-bar {
                 display: block;
             }
+
             .jlpb-main-wrapper {
                 margin-left: 0;
             }
+
             .jlpb-main-content {
                 padding: 1.25rem 1rem 2.5rem;
             }
@@ -210,6 +216,7 @@
                 opacity: 0;
                 transform: translateY(8px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -410,7 +417,8 @@
         }
 
         /* ==================== JLPB FORMS & MODAL ==================== */
-        .form-control, .form-select {
+        .form-control,
+        .form-select {
             border-radius: 10px;
             border-color: var(--jlpb-border-subtle);
             padding: 0.58rem 0.88rem;
@@ -418,7 +426,8 @@
             transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
 
-        .form-control:focus, .form-select:focus {
+        .form-control:focus,
+        .form-select:focus {
             border-color: var(--jlpb-accent);
             box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
         }
@@ -443,6 +452,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="jlpb-shell">
         <!-- ==================== JLPB DESKTOP SIDEBAR ==================== -->
@@ -460,12 +470,12 @@
             <div class="jlpb-nav-label">Directory</div>
             <nav class="jlpb-sidebar-nav">
                 <a class="jlpb-nav-link {% if 'student' in request.resolver_match.url_name %}active{% endif %}"
-                   href="{% url 'jlpb_student_list' %}">
+                    href="{% url 'jlpb_student_list' %}">
                     <i class="bi bi-people"></i>
                     <span>Students</span>
                 </a>
                 <a class="jlpb-nav-link {% if 'teacher' in request.resolver_match.url_name %}active{% endif %}"
-                   href="{% url 'jlpb_teacher_list' %}">
+                    href="{% url 'jlpb_teacher_list' %}">
                     <i class="bi bi-person-badge"></i>
                     <span>Teachers</span>
                 </a>
@@ -494,15 +504,18 @@
             <!-- Mobile Header -->
             <header class="jlpb-mobile-bar">
                 <div class="d-flex align-items-center justify-content-between">
-                    <a class="d-flex align-items-center gap-2 text-decoration-none text-dark fw-bold" href="{% url 'jlpb_student_list' %}">
+                    <a class="d-flex align-items-center gap-2 text-decoration-none text-dark fw-bold"
+                        href="{% url 'jlpb_student_list' %}">
                         <span class="jlpb-brand-icon" style="width: 32px; height: 32px; font-size: 0.95rem;">
                             <i class="bi bi-mortarboard-fill"></i>
                         </span>
                         <span>JLPB Portal</span>
                     </a>
                     <div class="d-flex gap-2">
-                        <a href="{% url 'jlpb_student_list' %}" class="btn btn-sm {% if 'student' in request.resolver_match.url_name %}jlpb-btn-primary{% else %}btn-light border{% endif %} rounded-3">Students</a>
-                        <a href="{% url 'jlpb_teacher_list' %}" class="btn btn-sm {% if 'teacher' in request.resolver_match.url_name %}jlpb-btn-primary{% else %}btn-light border{% endif %} rounded-3">Teachers</a>
+                        <a href="{% url 'jlpb_student_list' %}"
+                            class="btn btn-sm {% if 'student' in request.resolver_match.url_name %}jlpb-btn-primary{% else %}btn-light border{% endif %} rounded-3">Students</a>
+                        <a href="{% url 'jlpb_teacher_list' %}"
+                            class="btn btn-sm {% if 'teacher' in request.resolver_match.url_name %}jlpb-btn-primary{% else %}btn-light border{% endif %} rounded-3">Teachers</a>
                     </div>
                 </div>
             </header>
@@ -596,4 +609,5 @@
         });
     </script>
 </body>
+
 </html>
